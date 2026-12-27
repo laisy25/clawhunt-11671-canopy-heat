@@ -1,0 +1,7 @@
+self: 33 files
+other1: 27 files
+other2: 83 files
+
+identical-hash groups involving this package: 0
+No file in this package is byte-identical to a file in the compared packages.
+note: this finds exact duplicates only; rewritten prose, changed whitespace and semantic similarity need manual review.

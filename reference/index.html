@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="树荫之下：临川市 12 个街区 2020–2025 年树冠覆盖与夜间热岛的离线数据故事。虚构城市、合成数据。">
+  <title>树荫之下 · 临川市树冠与夜间热岛 2020–2025</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="masthead">
+    <div class="masthead-copy">
+      <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span>临川市城市热公平观察 <span class="kicker-sep">/</span> 合成数据</p>
+      <h1>树荫<span class="title-mark">之下</span></h1>
+      <p class="dek">十二个街区，六年。<br>树冠在长，夜的凉意却没有平均落下。</p>
+    </div>
+    <div class="year-display">
+      <p class="year-caption">当前观测年</p>
+      <div class="big-year" id="big-year" data-year="2025">2025</div>
+      <div class="year-controls">
+        <button class="play-button" id="play-button" type="button" aria-pressed="false">
+          <span class="play-icon" aria-hidden="true"></span><span id="play-label">播放六年</span>
+        </button>
+        <span class="year-hint">每 1.2 秒推进一年</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="year-rail" aria-label="选择观测年份">
+    <div class="rail-wrap">
+      <div class="rail-track" aria-hidden="true"></div>
+      <div class="rail-buttons" id="year-buttons" role="group" aria-label="年份"></div>
+    </div>
+    <p class="rail-hint">选择年份，全部视图同步</p>
+  </section>
+
+  <main id="main">
+    <section class="kpi-grid" aria-label="年度概览指标">
+      <article class="kpi" id="kpi-canopy-card">
+        <p class="kpi-label">平均树冠覆盖率</p>
+        <p class="kpi-value"><span id="kpi-canopy">26.4</span><span class="kpi-unit">%</span></p>
+        <p class="kpi-foot" id="kpi-canopy-foot">较 2020 +1.9 pp</p>
+      </article>
+      <article class="kpi" id="kpi-heat-card">
+        <p class="kpi-label">平均夜间热岛</p>
+        <p class="kpi-value"><span id="kpi-heat">3.97</span><span class="kpi-unit">°C</span></p>
+        <p class="kpi-foot" id="kpi-heat-foot">较 2020 −0.65°C</p>
+      </article>
+      <article class="kpi" id="kpi-priority-card">
+        <p class="kpi-label">优先街区</p>
+        <p class="kpi-value"><span id="kpi-priority">3</span><span class="kpi-unit">个</span></p>
+        <p class="kpi-foot">风险分 ≥ 6.8；<span id="kpi-priority-foot">较 2020 −1 个</span></p>
+      </article>
+      <article class="kpi" id="kpi-exposed-card">
+        <p class="kpi-label">热暴露人口</p>
+        <p class="kpi-value"><span id="kpi-exposed">25.1</span><span class="kpi-unit">万</span></p>
+        <p class="kpi-foot"><span id="kpi-exposed-share">60.0%</span> · <span id="kpi-exposed-foot">较 2020 −7.0 万</span></p>
+      </article>
+    </section>
+
+    <div class="dashboard">
+      <section class="card card-scatter span-7" id="scatter-card" aria-labelledby="scatter-title">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">01 / 分布</p>
+            <h2 id="scatter-title">荫凉与热，谁被留在原地？</h2>
+          </div>
+          <p class="card-note">点选圆点，联动街区详情</p>
+        </div>
+        <div class="legend" aria-label="图例">
+          <span class="legend-item"><i class="legend-dot priority-dot"></i>优先街区</span>
+          <span class="legend-item"><i class="legend-dot other-dot"></i>其他街区</span>
+          <span class="legend-item"><i class="legend-size"></i>圆点大小 = 人口</span>
+          <span class="legend-item"><i class="legend-line"></i>2020 → 当前轨迹</span>
+        </div>
+        <div class="chart-scroll" tabindex="0" role="region" aria-label="可横向滚动的树冠与夜间热岛散点图">
+          <svg id="scatter-chart" viewBox="0 0 660 370" role="group" aria-labelledby="scatter-svg-title scatter-svg-desc"></svg>
+        </div>
+        <p class="scroll-hint" aria-hidden="true">← 左右滑动查看完整图表 →</p>
+        <p class="caption">横轴为街区树冠覆盖率，纵轴为夏季夜间热岛强度（高于乡村参考点）。虚线是 30% 覆盖目标与 4.0°C 暴露阈值；轨迹从 2020 年连到当前年。</p>
+      </section>
+
+      <aside class="card card-detail span-5" id="detail-card" aria-labelledby="detail-title">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">聚焦街区</p>
+            <h2 id="detail-title">老城厢</h2>
+          </div>
+          <span class="status-badge is-priority" id="detail-badge">优先街区</span>
+        </div>
+        <p class="detail-lede" id="detail-lede">高脆弱性、低树冠，是 2025 年风险分最高的街区。</p>
+        <div class="detail-metrics">
+          <div class="detail-metric">
+            <p class="detail-label">树冠覆盖率</p>
+            <p class="detail-number"><span id="detail-canopy">16.8</span><small>%</small></p>
+            <p class="detail-delta" id="detail-canopy-delta">较 2020 +2.7 pp</p>
+          </div>
+          <div class="detail-metric">
+            <p class="detail-label">夜间热岛</p>
+            <p class="detail-number"><span id="detail-heat">5.4</span><small>°C</small></p>
+            <p class="detail-delta" id="detail-heat-delta">较 2020 −0.8°C</p>
+          </div>
+          <div class="detail-metric">
+            <p class="detail-label">风险分</p>
+            <p class="detail-number"><span id="detail-score">7.88</span></p>
+            <p class="detail-delta">阈值 6.8</p>
+          </div>
+        </div>
+        <dl class="detail-facts">
+          <div><dt>人口</dt><dd id="detail-population">46,800</dd></div>
+          <div><dt>脆弱性</dt><dd><span id="detail-vulnerability">86</span><span class="small"> / 100</span></dd></div>
+          <div><dt id="detail-gap-label">距 30% 目标</dt><dd id="detail-gap">13.2 pp</dd></div>
+        </dl>
+        <div class="spark-head">
+          <p>树冠轨迹</p>
+          <span id="spark-caption">2020–2025</span>
+        </div>
+        <div class="chart-scroll spark-scroll" tabindex="0" role="region" aria-label="选中街区的树冠轨迹，可横向滚动">
+          <svg id="detail-spark" viewBox="0 0 360 116" role="img" aria-label="选中街区逐年树冠覆盖率"></svg>
+        </div>
+        <p class="detail-note">风险分 = 夜间热岛 ×（0.6 + 脆弱性 ÷ 100）。树冠缺口是到 30% 目标的百分点差。</p>
+      </aside>
+
+      <section class="card span-5" id="rank-card" aria-labelledby="rank-title">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">02 / 排序</p>
+            <h2 id="rank-title">谁该先种树？</h2>
+          </div>
+          <p class="card-note">按风险分从高到低</p>
+        </div>
+        <div class="legend legend-tight" aria-label="风险排序图例">
+          <span class="legend-item"><i class="legend-dot priority-dot"></i>≥ 6.8 优先</span>
+          <span class="legend-item"><i class="legend-dash"></i>优先线</span>
+          <span class="legend-item legend-muted">排序随年份移动</span>
+        </div>
+        <div class="chart-scroll" tabindex="0" role="region" aria-label="可横向滚动的街区风险分排序图">
+          <svg id="rank-chart" viewBox="0 0 430 336" role="group" aria-labelledby="rank-svg-title"></svg>
+        </div>
+        <p class="scroll-hint" aria-hidden="true">← 左右滑动查看完整图表 →</p>
+        <p class="caption">风险分综合夜间热岛与人口脆弱性；排序变化就是治理优先级的变化。</p>
+      </section>
+
+      <section class="card span-4" id="exposure-card" aria-labelledby="exposure-title">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">03 / 趋势</p>
+            <h2 id="exposure-title">还有多少人睡在热里？</h2>
+          </div>
+        </div>
+        <div class="chart-scroll" tabindex="0" role="region" aria-label="可横向滚动的热暴露人口趋势图">
+          <svg id="exposure-chart" viewBox="0 0 380 300" role="img" aria-labelledby="exposure-svg-title exposure-svg-desc"></svg>
+        </div>
+        <p class="scroll-hint" aria-hidden="true">← 左右滑动查看完整图表 →</p>
+        <p class="caption">夜间热岛达到 4.0°C 的街区，其全部人口计入“热暴露”。占比按 2025 年人口计算。</p>
+      </section>
+
+      <section class="card scenario span-3" id="scenario-card" aria-labelledby="scenario-title">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">2030 / 情景</p>
+            <h2 id="scenario-title">把树荫再往前推五年</h2>
+          </div>
+        </div>
+        <div class="scenario-control">
+          <label for="gain-slider">每年新增树冠 <strong id="gain-value">0.40</strong> pp</label>
+          <input id="gain-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.4" aria-describedby="scenario-assumption">
+          <div class="range-scale" aria-hidden="true"><span>0.2</span><span>0.6</span><span>1.0</span></div>
+        </div>
+        <div class="scenario-result">
+          <p class="scenario-label">2030 城市均值</p>
+          <p class="scenario-number"><span id="scenario-mean">28.4</span><span class="kpi-unit">%</span></p>
+          <div class="target-bar" aria-hidden="true"><span id="target-bar-fill"></span><i class="target-mark"></i></div>
+          <div class="target-scale" aria-hidden="true"><span>0</span><span>30% 目标</span><span>40%</span></div>
+          <p class="scenario-gap" id="scenario-gap">距 30% 目标 1.6 pp</p>
+        </div>
+        <dl class="scenario-facts">
+          <div><dt>仍低于 30%</dt><dd><span id="scenario-below">7</span> 个街区</dd></div>
+          <div><dt>优先街区</dt><dd><span id="scenario-priority">2</span> 个</dd></div>
+          <div><dt>热暴露人口</dt><dd><span id="scenario-exposed">52.7</span>%</dd></div>
+        </dl>
+        <p class="scenario-assumption" id="scenario-assumption">线性情景，不是预测：以 2025 年为起点，树冠每年增加该数值；沿用每 1 pp 树冠降低 0.22°C 的题设弹性，并叠加每年 0.05°C 基准增温。</p>
+      </section>
+    </div>
+
+    <details class="table-details">
+      <summary>查看数据表 <span>当前年份 · 全部 12 个街区</span></summary>
+      <div class="table-wrap">
+        <table id="data-table">
+          <caption id="table-caption">2025 年街区数据</caption>
+          <thead>
+            <tr><th scope="col">街区</th><th scope="col">人口</th><th scope="col">脆弱性</th><th scope="col">树冠 %</th><th scope="col">夜间热岛 °C</th><th scope="col">风险分</th><th scope="col">优先</th></tr>
+          </thead>
+          <tbody id="data-table-body"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">怎么读这页</h2>
+      <div class="method-grid">
+        <p><strong>对象</strong> 临川市 12 个虚构街区。人口为 2025 年口径，六年间固定；脆弱性为 0–100 的合成指数，越高表示对高温越敏感。</p>
+        <p><strong>年度指标</strong> 城市均值是 12 个街区的算术平均；热暴露人口按街区人口加总；占比分母是全部 12 个街区人口（417,900）。</p>
+        <p><strong>数据来源</strong> <code>input/generate.py</code> 固定生成，口径见 <code>input/README.md</code>。本页只读本地数据，不联网、不采集。</p>
+      </div>
+      <p class="disclaimer">这是为 Visual Coding 题目制作的虚构城市与合成数据，不是真实城市、真实测量、规划建议或科学预测。页面展示 2020–2025 年数据的逐年回放，不代表对真实人群的推断。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><span class="footer-mark">LC / 12</span> 树荫之下</p>
+    <p>离线演示 · 无外部请求 · 合成数据 · 2026</p>
+  </footer>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true" hidden></div>
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript>本页需要启用 JavaScript 才能切换年份和读取本地数据。数据与说明见 <code>input/</code>。</noscript>
+</body>
+</html>

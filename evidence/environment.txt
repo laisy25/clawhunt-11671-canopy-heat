@@ -1,0 +1,9 @@
+ClawHunt #11671 树荫之下 — verification environment
+Date: 2026-12-27 (Asia/Shanghai)
+OS: Windows (local build environment)
+Python: 3.14.0
+pytest: 9.2.0
+playwright (Python): 1.62.0
+Chromium: 151.0.7922.34
+Browser context: offline=True, file:// URL
+Reduced motion: reduce for deterministic state checks; a separate context with no-preference verifies transition durations.

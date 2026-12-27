@@ -1,0 +1,6 @@
+# ClawHunt #11671 树荫之下
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+Thumbs.db
